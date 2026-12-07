@@ -12,4 +12,5 @@ export interface HighlightBoxProps {
   link?: LinkProps;
   sectionID: string | null;
   themeVariant: ThemeVariant;
+  customBgColor?: string;
 }

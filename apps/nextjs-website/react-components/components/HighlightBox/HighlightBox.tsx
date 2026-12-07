@@ -12,6 +12,7 @@ const HighlightBox = ({
   link,
   sectionID,
   themeVariant,
+  customBgColor,
 }: HighlightBoxProps) => {
   const { palette } = useTheme();
   const ctx: ThemeContext = {
@@ -62,7 +63,7 @@ const HighlightBox = ({
         justifyContent: { xs: 'start', md: 'start' },
         borderRadius: '24px',
         padding: { xs: '48px', md: '0 48px' },
-        backgroundColor,
+        backgroundColor: customBgColor ?? backgroundColor,
       }}
       {...(sectionID && { sectionID })}
     >

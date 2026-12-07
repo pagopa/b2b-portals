@@ -437,6 +437,7 @@ const HighlightBoxSectionCodec = t.strict({
   link: t.union([LinkCodec, t.null]),
   image: StrapiImageRequiredSchema,
   sectionID: t.union([t.string, t.null]),
+  customBgColor: t.union([t.string, t.null]),
 });
 
 const PageSwitchPageCodec = t.strict({
