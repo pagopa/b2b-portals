@@ -8,7 +8,6 @@ import PreFooter from '@/components/PreFooter';
 import { Locale } from '@/lib/fetch/siteWideSEO';
 import ConsentHandler from '@/components/ConsentHandler';
 import { getLocalizedSlugs } from '@/lib/localizedSlugs';
-import LocaleGuard from '@/components/LocaleGuard';
 import EmptyLayout from '@/components/EmptyLayout';
 import { CssBaseline } from '@mui/material';
 import { isExperimentalThemeVariant } from '@react-components/components/common/Common.helpers';
@@ -162,44 +161,37 @@ export default async function RootLayout({
         `}</style>
           </head>
           <body style={{ margin: 0, backgroundColor: 'white' }}>
-            <LocaleGuard
-              noLocaleSlug={slugWithoutLocale}
-              locale={locale}
-              defaultLocale={defaultLocale}
-              languages={activeLocalesArray}
-            >
-              {preHeaderProps && (
-                <PreHeader
-                  {...preHeaderProps}
-                  themeVariant={themeVariant}
-                  locale={locale}
-                  defaultLocale={defaultLocale}
-                  {...(pressReleasesParentSlug && { pressReleasesParentSlug })}
-                />
-              )}
-              <Header
-                {...headerProps}
+            {preHeaderProps && (
+              <PreHeader
+                {...preHeaderProps}
                 themeVariant={themeVariant}
                 locale={locale}
                 defaultLocale={defaultLocale}
-                localizedLinks={localizedLinks}
+                {...(pressReleasesParentSlug && { pressReleasesParentSlug })}
               />
-              {children}
-              {preFooterProps && (
-                <PreFooter
-                  {...preFooterProps}
-                  themeVariant={themeVariant}
-                  locale={locale}
-                  defaultLocale={defaultLocale}
-                  {...(pressReleasesParentSlug && { pressReleasesParentSlug })}
-                />
-              )}
-              <Footer
-                {...footerProps}
+            )}
+            <Header
+              {...headerProps}
+              themeVariant={themeVariant}
+              locale={locale}
+              defaultLocale={defaultLocale}
+              localizedLinks={localizedLinks}
+            />
+            {children}
+            {preFooterProps && (
+              <PreFooter
+                {...preFooterProps}
+                themeVariant={themeVariant}
+                locale={locale}
                 defaultLocale={defaultLocale}
-                localizedLinks={localizedLinks}
+                {...(pressReleasesParentSlug && { pressReleasesParentSlug })}
               />
-            </LocaleGuard>
+            )}
+            <Footer
+              {...footerProps}
+              defaultLocale={defaultLocale}
+              localizedLinks={localizedLinks}
+            />
             <Script
               src='/scripts/otnotice-1.0.min.js'
               type='text/javascript'
