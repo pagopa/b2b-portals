@@ -18,6 +18,7 @@ const ServiceCarouselTemplate: StoryFn<ServiceCarouselProps> = (args) => (
 export const ServiceCarouselFull: StoryFn<typeof ServiceCarousel> =
   ServiceCarouselTemplate.bind({});
 ServiceCarouselFull.args = {
+  showDots: true,
   themeVariant: 'SEND',
   title: 'Le funzionalità su IO',
   eyelet: 'FIORE',

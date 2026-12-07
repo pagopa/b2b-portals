@@ -385,6 +385,7 @@ const ServiceCarouselSectionCodec = t.strict({
   eyelet: t.union([t.string, t.null]),
   cards: t.array(ServiceCardCodec),
   sectionID: t.union([t.string, t.null]),
+  showDots: t.union([t.boolean, t.null]),
 });
 
 const RichBannerSectionCodec = t.strict({

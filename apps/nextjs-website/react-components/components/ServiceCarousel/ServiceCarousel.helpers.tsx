@@ -37,7 +37,7 @@ export const CarouselDots = styled(Box)<CarouselDotsProps>(({
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'flex-start',
-      gap: '.75rem',
+      gap: '.5rem',
       padding: '0',
       margin: '2rem 0 0 0',
       li: {

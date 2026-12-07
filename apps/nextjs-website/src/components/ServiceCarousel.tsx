@@ -50,6 +50,7 @@ const makeServiceCarouselProps = ({
   eyelet,
   description,
   cards,
+  showDots,
   ...rest
 }: ServiceCarouselSection & SiteWidePageData): ServiceCarouselProps => ({
   ...rest,
@@ -63,6 +64,7 @@ const makeServiceCarouselProps = ({
       sx: { '> p': { margin: 0 } },
     }),
   }),
+  showDots: showDots ?? false,
   labels: serviceCarouselLabels[locale],
   cards: cards.map((card) => ({
     title: card.title,

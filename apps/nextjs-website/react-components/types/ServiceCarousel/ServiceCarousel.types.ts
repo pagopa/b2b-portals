@@ -14,6 +14,7 @@ export interface ServiceCarouselProps extends Omit<SectionProps, 'theme'> {
   readonly title: string;
   readonly eyelet?: string;
   readonly description?: JSX.Element;
+  readonly showDots: boolean;
   readonly labels: {
     cardNext: string;
     cardPrevious: string;
