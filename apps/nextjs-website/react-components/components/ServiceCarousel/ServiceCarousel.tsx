@@ -5,7 +5,11 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { useId, useRef, useState } from 'react';
-import { ServiceCard, SliderArrowControl } from './ServiceCarousel.helpers';
+import {
+  CarouselDots,
+  ServiceCard,
+  SliderArrowControl,
+} from './ServiceCarousel.helpers';
 import { visuallyHidden } from '@mui/utils';
 import { resolveThemeVariant } from '../../theme';
 
@@ -17,6 +21,7 @@ const ServiceCarousel = ({
   sectionID,
   labels,
   themeVariant,
+  showDots,
 }: ServiceCarouselProps) => {
   const sliderRef = useRef<Slider>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -173,9 +178,27 @@ const ServiceCarousel = ({
             variableWidth={true}
             infinite={true}
             arrows={false}
-            dots={false}
+            dots={showDots}
             swipeToSlide={true}
             ref={sliderRef}
+            appendDots={(dots) => (
+              <Box
+                aria-label={labels.pagination}
+                role='navigation'
+                sx={{ position: 'static !important' }}
+              >
+                <CarouselDots themeVariant={themeVariant}>
+                  <ul>{dots}</ul>
+                </CarouselDots>
+              </Box>
+            )}
+            customPaging={(index: number) => (
+              <button
+                type='button'
+                aria-label={labels.goToSlide(index)}
+                tabIndex={-1}
+              />
+            )}
           >
             {cards.map((c, index) => (
               <div

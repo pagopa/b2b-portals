@@ -12,6 +12,7 @@ const makeHighlightBoxProps = ({
   image,
   eyelet,
   link,
+  customBgColor,
   ...rest
 }: HighlightBoxSection & SiteWidePageData): HighlightBoxProps => ({
   image: {
@@ -27,6 +28,7 @@ const makeHighlightBoxProps = ({
       ...(link.ariaLabel && { ariaLabel: link.ariaLabel }),
     },
   }),
+  ...(customBgColor && { customBgColor }),
   ...rest,
 });
 

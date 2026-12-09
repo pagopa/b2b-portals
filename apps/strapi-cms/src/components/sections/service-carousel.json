@@ -26,6 +26,10 @@
     "sectionID": {
       "type": "string",
       "regex": "^[a-z]+[a-z\\-]*$"
+    },
+    "showDots": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

@@ -385,6 +385,7 @@ const ServiceCarouselSectionCodec = t.strict({
   eyelet: t.union([t.string, t.null]),
   cards: t.array(ServiceCardCodec),
   sectionID: t.union([t.string, t.null]),
+  showDots: t.union([t.boolean, t.null]),
 });
 
 const RichBannerSectionCodec = t.strict({
@@ -437,6 +438,7 @@ const HighlightBoxSectionCodec = t.strict({
   link: t.union([LinkCodec, t.null]),
   image: StrapiImageRequiredSchema,
   sectionID: t.union([t.string, t.null]),
+  customBgColor: t.union([t.string, t.null]),
 });
 
 const PageSwitchPageCodec = t.strict({
