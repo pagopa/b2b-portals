@@ -4,7 +4,7 @@ import { defineRedirectBehaviour } from '../localeGuard';
 const supportedLangs = ['it', 'en', 'fr'];
 
 describe('defineRedirectBehaviour - no preferredLang', () => {
-  it('should redirect to the browser language and save it to local storage when browser language is supported and different from current language', () => {
+  it('should suggest the browser language when it is supported and differs from the current language', () => {
     const supportedLocaleResult = defineRedirectBehaviour({
       preferredLang: null,
       browserLang: 'it',
@@ -25,7 +25,7 @@ describe('defineRedirectBehaviour - no preferredLang', () => {
     expect(unsupportedLocaleResult).toStrictEqual(expectedResult);
   });
 
-  it('should redirect to default language when neither current language or browser language are supported', () => {
+  it('should suggest the default language when neither the current nor the browser language is supported', () => {
     const sameLanguageResult = defineRedirectBehaviour({
       preferredLang: null,
       browserLang: 'sl',
@@ -45,7 +45,7 @@ describe('defineRedirectBehaviour - no preferredLang', () => {
     expect(differentLanguageResult).toStrictEqual(expectedResult);
   });
 
-  it('should do nothing when browser language is unsupported and current language is supported', () => {
+  it('should not suggest a language change when the browser language is unsupported and the current language is supported', () => {
     const result = defineRedirectBehaviour({
       preferredLang: null,
       browserLang: 'sl',
@@ -55,7 +55,7 @@ describe('defineRedirectBehaviour - no preferredLang', () => {
     expect(result).toStrictEqual({});
   });
 
-  it('should do nothing when browser language and current language coincide and are supported', () => {
+  it('should not suggest a language change when the browser and current languages coincide and are supported', () => {
     const result = defineRedirectBehaviour({
       preferredLang: null,
       browserLang: 'en',
@@ -67,7 +67,7 @@ describe('defineRedirectBehaviour - no preferredLang', () => {
 });
 
 describe('defineRedirectBehaviour - with preferredLang', () => {
-  it('should redirect to the preferred language when the current language is different from the preferred language', () => {
+  it('should suggest the preferred language when it differs from the current language', () => {
     const result = defineRedirectBehaviour({
       preferredLang: 'it',
       browserLang: 'en',
@@ -77,7 +77,7 @@ describe('defineRedirectBehaviour - with preferredLang', () => {
     expect(result).toStrictEqual({ redirect: 'preferred' });
   });
 
-  it('should delete preferred language and not redirect when preferred language and browser language are unsupported, but current language is supported', () => {
+  it('should indicate preference removal without suggesting a language change when the preferred and browser languages are unsupported but the current language is supported', () => {
     const result = defineRedirectBehaviour({
       preferredLang: 'sl',
       browserLang: 'sl',
@@ -89,7 +89,7 @@ describe('defineRedirectBehaviour - with preferredLang', () => {
     });
   });
 
-  it('should delete preferred language and not redirect when preferred language is unsupported but browser language and current language coincide and are supported', () => {
+  it('should indicate preference removal without suggesting a language change when the preferred language is unsupported but the browser and current languages coincide and are supported', () => {
     const result = defineRedirectBehaviour({
       preferredLang: 'sl',
       browserLang: 'en',
@@ -101,7 +101,7 @@ describe('defineRedirectBehaviour - with preferredLang', () => {
     });
   });
 
-  it('should redirect to the browser language and save it to local storage when the preferred language is unsupported and the browser language is supported and different from the current language', () => {
+  it('should suggest the browser language when the preferred language is unsupported and the browser language is supported and differs from the current language', () => {
     const supportedLocaleResult = defineRedirectBehaviour({
       preferredLang: 'sl',
       browserLang: 'en',
@@ -122,7 +122,7 @@ describe('defineRedirectBehaviour - with preferredLang', () => {
     expect(unsupportedLocaleResult).toStrictEqual(expectedResult);
   });
 
-  it('should do nothing when the preferred language and the current language coincide and are supported', () => {
+  it('should not suggest a language change when the preferred and current languages coincide and are supported', () => {
     const sameBrowserLanguageResult = defineRedirectBehaviour({
       preferredLang: 'it',
       browserLang: 'it',
@@ -146,7 +146,7 @@ describe('defineRedirectBehaviour - with preferredLang', () => {
     expect(differentUnsupportedBrowserLanguageResult).toStrictEqual({});
   });
 
-  it('should delete preferred language and redirect to default language when locale, browser language and preferred language are unsupported', () => {
+  it('should suggest the default language and indicate preference removal when all languages are unsupported', () => {
     const result = defineRedirectBehaviour({
       preferredLang: 'sl',
       browserLang: 'sl',
