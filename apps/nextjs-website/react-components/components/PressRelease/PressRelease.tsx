@@ -183,6 +183,7 @@ const PressRelease = (props: PressReleaseProps) => {
             justifyContent='space-between'
             mt={5}
             gap={1}
+            sx={{ position: 'relative' }}
           >
             {metadata.readingTime && (
               <Typography>
@@ -193,7 +194,9 @@ const PressRelease = (props: PressReleaseProps) => {
             <Stack
               direction='row'
               alignItems='center'
-              sx={{ position: 'relative' }}
+              sx={{
+                position: { xs: 'static', md: 'relative' },
+              }}
             >
               <Button
                 sx={{
@@ -256,7 +259,10 @@ const PressRelease = (props: PressReleaseProps) => {
                 sx={{
                   position: 'absolute',
                   width: 'max-content',
-                  transform: 'none',
+                  transform: { xs: 'none', sm: 'none' },
+                  left: { xs: 0, sm: 0, md: 'auto' },
+                  bottom: 24,
+                  right: { xs: 'auto', sm: 'auto', md: 0 },
                 }}
                 ContentProps={{
                   sx: {
@@ -266,7 +272,7 @@ const PressRelease = (props: PressReleaseProps) => {
                       fontSize: '18px',
                     },
                     fontWeight: 600,
-                    marginBottom: { xs: 4, md: 2 },
+                    marginBottom: 2,
                     minWidth: { sm: 'auto' },
                   },
                 }}
