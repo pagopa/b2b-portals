@@ -812,6 +812,24 @@ export const preFooterBackgroundColorColorMap: ThemeVariantMap<string> = {
     theme === 'dark' ? '#031344' : palette.background.paper,
 };
 
+export const floatingTooltipBackgroundColorMap: ThemeVariantMap<string> = {
+  SEND: ({ palette, theme }) =>
+    theme === 'light' ? '#CDD2FC' : palette.custom.backgroundColorDark,
+  IO: ({ palette, theme }) =>
+    theme === 'light' ? '#CDD2FC' : palette.custom.backgroundColorDark,
+  WALLET: ({ palette, theme }) =>
+    theme === 'light' ? '#CDD2FC' : palette.custom.backgroundColorDark,
+};
+
+export const floatingTooltipColorMap: ThemeVariantMap<string> = {
+  SEND: ({ palette, theme }) =>
+    theme === 'light' ? palette.custom.black : palette.custom.white,
+  IO: ({ palette, theme }) =>
+    theme === 'light' ? palette.custom.black : palette.custom.white,
+  WALLET: ({ palette, theme }) =>
+    theme === 'light' ? palette.custom.black : palette.custom.white,
+};
+
 export const themeVariantMaps = {
   accentColor: variantAccentColorMap,
   actionColor: variantActionColorMap,
@@ -865,6 +883,8 @@ export const themeVariantMaps = {
   switchMenuItemBackgroundColor: switchMenuItemBackgroundColorMap,
   megaHeaderPrimaryColor: megaHeaderPrimaryColorMap,
   preFooterBackgroundColorColor: preFooterBackgroundColorColorMap,
+  floatingTooltipBackgroundColor: floatingTooltipBackgroundColorMap,
+  floatingTooltipColor: floatingTooltipColorMap,
 };
 
 export const resolveThemeVariant = <T>(
