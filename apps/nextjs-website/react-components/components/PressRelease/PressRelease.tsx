@@ -24,6 +24,7 @@ import linkIcon from '@react-components/assets/icons/link.svg';
 import Image from 'next/image';
 import CardsItem from '../Cards/CardsItem';
 import { resolveThemeVariant } from '../../theme';
+import { renderVideo } from './PressRelease.helpers';
 
 type SlideTransitionProps = ComponentProps<
   NonNullable<SnackbarProps['TransitionComponent']>
@@ -73,6 +74,7 @@ const PressRelease = (props: PressReleaseProps) => {
     { palette, theme },
   );
   const [copyLinkSnackBarOpen, setCopyLinkSnackBarOpen] = useState(false);
+  const [error, setError] = useState(false);
 
   const ShareLink = () => {
     if (navigator.share) {
@@ -300,14 +302,16 @@ const PressRelease = (props: PressReleaseProps) => {
         {paragraphs &&
           paragraphs.map((paragraph, index) => (
             <Stack mt={5} key={`paragraph_${index}`}>
-              <Typography
-                variant='h3'
-                component='h2'
-                sx={{ color: textColor }}
-                width={{ xs: '100%', md: '75%' }}
-              >
-                {paragraph.title}
-              </Typography>
+              {paragraph.title && (
+                <Typography
+                  variant='h3'
+                  component='h2'
+                  sx={{ color: textColor }}
+                  width={{ xs: '100%', md: '75%' }}
+                >
+                  {paragraph.title}
+                </Typography>
+              )}
 
               {paragraph.body && (
                 <Typography
@@ -330,7 +334,12 @@ const PressRelease = (props: PressReleaseProps) => {
                   {paragraph.body}
                 </Typography>
               )}
-
+              {paragraph.videoURL &&
+                renderVideo({
+                  error,
+                  setError,
+                  src: paragraph.videoURL,
+                })}
               {paragraph.cards &&
                 paragraph.cards.map((card, i) => (
                   <CardsItem

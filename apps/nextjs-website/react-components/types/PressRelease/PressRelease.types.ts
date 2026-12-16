@@ -2,8 +2,9 @@ import { CardsItemProps } from '../Cards/Cards.types';
 import { LinkProps, SectionProps } from '../common/Common.types';
 
 interface PressReleaseParagraphProps {
-  title: string;
+  title?: string;
   body?: JSX.Element;
+  videoURL?: string;
   cards?: CardsItemProps[];
 }
 
