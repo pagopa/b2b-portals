@@ -48,7 +48,7 @@ const PressRelease = (props: PressReleaseProps) => {
     sectionID,
     backlink,
     metadata,
-    image,
+    media,
     paragraphs,
     themeVariant,
     theme,
@@ -75,6 +75,7 @@ const PressRelease = (props: PressReleaseProps) => {
   );
   const [copyLinkSnackBarOpen, setCopyLinkSnackBarOpen] = useState(false);
   const [error, setError] = useState(false);
+  const [errorMedia, setErrorMedia] = useState(false);
 
   const ShareLink = () => {
     if (navigator.share) {
@@ -283,20 +284,31 @@ const PressRelease = (props: PressReleaseProps) => {
           </Stack>
         )}
 
-        {image && (
-          <img
-            src={image.src}
-            srcSet={image.srcSet}
-            sizes={image.sizes}
-            alt={image.alt ?? ''}
-            style={{
-              width: '100%',
-              maxHeight: '420px',
-              objectFit: 'cover',
-              borderRadius: '24px',
-              marginTop: '40px',
-            }}
-          />
+        {media && (
+          <>
+            {media.type === 'image' ? (
+              <img
+                src={media.src}
+                srcSet={media.srcSet}
+                sizes={media.sizes}
+                alt={media.alt ?? ''}
+                style={{
+                  width: '100%',
+                  maxHeight: '420px',
+                  objectFit: 'cover',
+                  borderRadius: '24px',
+                  marginTop: '40px',
+                }}
+              />
+            ) : (
+              renderVideo({
+                error: errorMedia,
+                setError: setErrorMedia,
+                src: media.src,
+                fallback: 'Video failed to load',
+              })
+            )}
+          </>
         )}
 
         {paragraphs &&

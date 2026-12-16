@@ -499,7 +499,7 @@ export const PressReleaseSectionContentCodec = t.strict({
   body: t.string,
   sectionID: t.union([t.string, t.null]),
   backlink: t.union([LinkCodec, t.null]),
-  image: StrapiImageSchema,
+  media: t.union([StrapiImageSchema, StrapiGenericMediaRequiredSchema, t.null]),
   metadata: t.union([PressReleaseMetaCodec, t.null]),
   paragraphs: t.array(PressReleaseParagraphCodec),
 });

@@ -64,7 +64,7 @@ const pressReleasesResponse = {
           href: '/',
           ariaLabel: 'label',
         },
-        image: null,
+        media: null,
         metadata: null,
         paragraphs: [],
       },
@@ -98,7 +98,7 @@ const pressReleasesResponse = {
           href: '/',
           ariaLabel: 'label',
         },
-        image: null,
+        media: null,
         metadata: null,
         paragraphs: [],
       },
@@ -123,7 +123,7 @@ describe('getNavigation', () => {
 &populate[0]=seo
 &populate[1]=credits.image
 &populate[2]=pressRelease.backlink
-&populate[3]=pressRelease.image
+&populate[3]=pressRelease.media
 &populate[4]=pressRelease.metadata
 &populate[5]=pressRelease.paragraphs.cards.icon
 &populate[6]=pressRelease.paragraphs.cards.links
@@ -170,7 +170,7 @@ describe('getNavigation', () => {
               href: '/',
               ariaLabel: 'label',
             },
-            image: null,
+            media: null,
             metadata: null,
             paragraphs: [],
           },
@@ -200,7 +200,7 @@ describe('getNavigation', () => {
               href: '/',
               ariaLabel: 'label',
             },
-            image: null,
+            media: null,
             metadata: null,
             paragraphs: [],
           },

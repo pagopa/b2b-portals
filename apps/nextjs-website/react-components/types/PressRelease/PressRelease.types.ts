@@ -14,7 +14,8 @@ export interface PressReleaseProps extends SectionProps {
   body: JSX.Element;
   date: string;
   backlink?: LinkProps;
-  image?: {
+  media?: {
+    type: 'video' | 'image';
     src: string;
     srcSet: string;
     sizes: string;

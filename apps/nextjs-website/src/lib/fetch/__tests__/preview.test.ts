@@ -109,7 +109,7 @@ const pressReleaseDataResponse: PreviewPressReleaseData = {
         href: '/',
         ariaLabel: 'label',
       },
-      image: null,
+      media: null,
       metadata: null,
       paragraphs: [],
     },
