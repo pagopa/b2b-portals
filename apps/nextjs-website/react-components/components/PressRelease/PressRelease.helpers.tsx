@@ -1,18 +1,10 @@
-import { Typography } from '@mui/material';
-
 export interface RenderVideoProps {
   error: boolean;
   setError: React.Dispatch<React.SetStateAction<boolean>>;
   src: string;
-  fallback: string;
 }
 
-export const renderVideo = ({
-  error,
-  setError,
-  src,
-  fallback,
-}: RenderVideoProps) => {
+export const renderVideo = ({ error, setError, src }: RenderVideoProps) => {
   const videoStyle: React.CSSProperties = {
     overflow: 'hidden',
     width: '100%',
@@ -22,15 +14,7 @@ export const renderVideo = ({
     borderRadius: '25px',
   };
 
-  if (error) {
-    return (
-      <Typography variant='h6' color='background.paper' textAlign='center'>
-        {fallback}
-      </Typography>
-    );
-  }
-
-  return (
+  return error ? null : (
     <video
       onContextMenu={(e) => e.preventDefault()}
       playsInline

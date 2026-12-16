@@ -339,7 +339,6 @@ const PressRelease = (props: PressReleaseProps) => {
                   error,
                   setError,
                   src: paragraph.videoURL,
-                  fallback: 'Video failed to load',
                 })}
               {paragraph.cards &&
                 paragraph.cards.map((card, i) => (
