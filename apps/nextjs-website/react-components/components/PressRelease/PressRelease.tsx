@@ -305,7 +305,6 @@ const PressRelease = (props: PressReleaseProps) => {
                 error: errorMedia,
                 setError: setErrorMedia,
                 src: media.src,
-                fallback: 'Video failed to load',
               })
             )}
           </>
