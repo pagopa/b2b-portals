@@ -104,7 +104,7 @@ const makeTextSectionProps = ({
   }),
   ...(paragraphs.length > 0 && {
     paragraphs: paragraphs.map((paragraph) => ({
-      title: paragraph.title,
+      ...(paragraph.title && { title: paragraph.title }),
       ...(paragraph.body && {
         body: MarkdownRenderer({
           markdown: paragraph.body,
@@ -112,6 +112,7 @@ const makeTextSectionProps = ({
           defaultLocale,
         }),
       }),
+      ...(paragraph.video && { videoURL: paragraph.video.url }),
       ...(paragraph.cards.length > 0 && {
         cards: paragraph.cards.map((card) =>
           makeCardsItemProps({

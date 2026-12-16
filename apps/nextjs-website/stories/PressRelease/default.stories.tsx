@@ -172,5 +172,56 @@ PressReleaseParagraphs.args = {
         },
       ],
     },
+    {
+      title: 'Video',
+      body: MarkdownRenderer({
+        locale: 'it',
+        defaultLocale: 'it',
+        markdown:
+          'Lorem ipsum dolor sit amet consectetur. Vulputate dui augue eget in tristique rhoncus tincidunt nunc tincidunt. Vulputate dui augue eget in tristique rhoncus tincidunt nunc tincidunt.',
+      }),
+      videoURL:
+        'https://d2mk0pc4ejgxx6.cloudfront.net/2023_12_14_16_24_35_Trim_online_video_cutter_com_d9b4283685.mp4',
+      cards: [
+        {
+          themeVariant: 'WALLET',
+          title: 'Scopri lorem ipsum',
+          alignLinkIconLeft: true,
+          iconURL:
+            'https://d2mk0pc4ejgxx6.cloudfront.net/light_icon_45a3f353d1.svg',
+          text: MarkdownRenderer({
+            markdown:
+              'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+            locale: 'it',
+            defaultLocale: 'it',
+          }),
+          links: [
+            {
+              label: 'Scopri lorem ipsum',
+              href: '#',
+            },
+          ],
+        },
+        {
+          themeVariant: 'WALLET',
+          title: 'Scopri lorem ipsum',
+          alignLinkIconLeft: true,
+          iconURL:
+            'https://d2mk0pc4ejgxx6.cloudfront.net/light_icon_45a3f353d1.svg',
+          text: MarkdownRenderer({
+            markdown:
+              'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+            locale: 'it',
+            defaultLocale: 'it',
+          }),
+          links: [
+            {
+              label: 'Scopri lorem ipsum',
+              href: '#',
+            },
+          ],
+        },
+      ],
+    },
   ],
 };

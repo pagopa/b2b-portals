@@ -23,6 +23,7 @@ export const mockPressReleasePages: Getters['getPressReleasePages'] =
           {
             title: 'mock',
             body: 'mock',
+            video: { url: 'mock' },
             cards: [],
           },
         ],

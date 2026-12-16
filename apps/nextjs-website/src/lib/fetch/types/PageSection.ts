@@ -486,8 +486,9 @@ const PressReleaseMetaCodec = t.strict({
 });
 
 const PressReleaseParagraphCodec = t.strict({
-  title: t.string,
+  title: t.union([t.string, t.null]),
   body: t.union([t.string, t.null]),
+  video: t.union([t.strict({ url: t.string }), t.null]),
   cards: t.array(CardsItemCodec),
 });
 
