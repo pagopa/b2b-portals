@@ -30,7 +30,7 @@
       "component": "components.link",
       "repeatable": false
     },
-    "media": {
+    "image": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [

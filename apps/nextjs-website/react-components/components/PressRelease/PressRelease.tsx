@@ -48,7 +48,7 @@ const PressRelease = (props: PressReleaseProps) => {
     sectionID,
     backlink,
     metadata,
-    media,
+    image,
     paragraphs,
     themeVariant,
     theme,
@@ -284,14 +284,14 @@ const PressRelease = (props: PressReleaseProps) => {
           </Stack>
         )}
 
-        {media && (
+        {image && (
           <>
-            {media.type === 'image' ? (
+            {image.type === 'image' ? (
               <img
-                src={media.src}
-                srcSet={media.srcSet}
-                sizes={media.sizes}
-                alt={media.alt ?? ''}
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes={image.sizes}
+                alt={image.alt ?? ''}
                 style={{
                   width: '100%',
                   maxHeight: '420px',
@@ -304,7 +304,7 @@ const PressRelease = (props: PressReleaseProps) => {
               renderVideo({
                 error: errorMedia,
                 setError: setErrorMedia,
-                src: media.src,
+                src: image.src,
               })
             )}
           </>

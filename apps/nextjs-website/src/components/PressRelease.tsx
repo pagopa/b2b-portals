@@ -62,7 +62,7 @@ const makeTextSectionProps = ({
   body,
   date,
   backlink,
-  media,
+  image,
   metadata,
   paragraphs,
   ...rest
@@ -82,15 +82,15 @@ const makeTextSectionProps = ({
       ...(backlink.ariaLabel && { ariaLabel: backlink.ariaLabel }),
     },
   }),
-  ...(media && {
-    media: {
-      type: media.mime.startsWith('video') ? 'video' : 'image',
-      src: media.url,
-      srcSet: media.mime.startsWith('image')
-        ? makeSrcSetFromStrapiImageData(media as StrapiImage)
-        : media.url,
-      ...(media.alternativeText && {
-        alt: media.alternativeText,
+  ...(image && {
+    image: {
+      type: image.mime.startsWith('video') ? 'video' : 'image',
+      src: image.url,
+      srcSet: image.mime.startsWith('image')
+        ? makeSrcSetFromStrapiImageData(image as StrapiImage)
+        : image.url,
+      ...(image.alternativeText && {
+        alt: image.alternativeText,
       }),
       sizes: IMAGE_SIZES.background,
     },

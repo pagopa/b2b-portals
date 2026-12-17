@@ -109,7 +109,7 @@ PressReleaseSimpleWithVideoBanner.args = {
     href: '/',
     ariaLabel: 'Torna indietro',
   },
-  media: {
+  image: {
     type: 'video',
     src: 'https://d2mk0pc4ejgxx6.cloudfront.net/2023_12_14_16_24_35_Trim_online_video_cutter_com_d9b4283685.mp4',
     srcSet:
@@ -138,7 +138,7 @@ PressReleaseParagraphs.args = {
       shareLink: 'Condividi',
     },
   },
-  media: {
+  image: {
     type: 'image',
     src: 'https://d2mk0pc4ejgxx6.cloudfront.net/hero_enti_background_35829ff95a.png',
     srcSet:

@@ -3,7 +3,6 @@
 import { getDevMediaLibraryUrl } from '../api';
 
 const ASSET_OBJECT_KEY_NAMES = [
-  'media',
   'image',
   'mobileImage',
   'background',

@@ -17,7 +17,7 @@ export const mockPressReleasePages: Getters['getPressReleasePages'] =
         sectionID: 'mock',
         subtitle: 'mock',
         title: 'mock',
-        media: mockImageData,
+        image: mockImageData,
         metadata: { readingTime: 'mock' },
         paragraphs: [
           {
