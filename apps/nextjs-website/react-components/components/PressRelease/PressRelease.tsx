@@ -24,7 +24,7 @@ import linkIcon from '@react-components/assets/icons/link.svg';
 import Image from 'next/image';
 import CardsItem from '../Cards/CardsItem';
 import { resolveThemeVariant } from '../../theme';
-import { renderVideo } from './PressRelease.helpers';
+import { RenderVideo } from './PressRelease.helpers';
 
 type SlideTransitionProps = ComponentProps<
   NonNullable<SnackbarProps['TransitionComponent']>
@@ -74,8 +74,6 @@ const PressRelease = (props: PressReleaseProps) => {
     { palette, theme },
   );
   const [copyLinkSnackBarOpen, setCopyLinkSnackBarOpen] = useState(false);
-  const [error, setError] = useState(false);
-  const [errorMedia, setErrorMedia] = useState(false);
 
   const ShareLink = () => {
     if (navigator.share) {
@@ -301,11 +299,7 @@ const PressRelease = (props: PressReleaseProps) => {
                 }}
               />
             ) : (
-              renderVideo({
-                error: errorMedia,
-                setError: setErrorMedia,
-                src: image.src,
-              })
+              <RenderVideo src={image.src} />
             )}
           </>
         )}
@@ -345,12 +339,7 @@ const PressRelease = (props: PressReleaseProps) => {
                   {paragraph.body}
                 </Typography>
               )}
-              {paragraph.videoURL &&
-                renderVideo({
-                  error,
-                  setError,
-                  src: paragraph.videoURL,
-                })}
+              {paragraph.videoURL && <RenderVideo src={paragraph.videoURL} />}
               {paragraph.cards &&
                 paragraph.cards.map((card, i) => (
                   <CardsItem

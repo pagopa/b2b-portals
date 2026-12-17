@@ -1,10 +1,7 @@
-export interface RenderVideoProps {
-  error: boolean;
-  setError: React.Dispatch<React.SetStateAction<boolean>>;
-  src: string;
-}
+import { useState } from 'react';
 
-export const renderVideo = ({ error, setError, src }: RenderVideoProps) => {
+export const RenderVideo = ({ src }: { src: string }) => {
+  const [error, setError] = useState(false);
   const videoStyle: React.CSSProperties = {
     overflow: 'hidden',
     width: '100%',
