@@ -7,6 +7,7 @@ import { PressReleaseProps } from '@react-components/types';
 import { LocalizeURL } from '@/lib/linkLocalization';
 import { IMAGE_SIZES, makeSrcSetFromStrapiImageData } from '@/lib/image';
 import { makeCardsItemProps } from './Cards';
+import { StrapiImage } from '@/lib/fetch/types/StrapiImage';
 
 const readingTimeLabels: Record<Locale, string> = {
   it: 'Tempo di lettura: ',
@@ -83,8 +84,11 @@ const makeTextSectionProps = ({
   }),
   ...(image && {
     image: {
+      type: image.mime.startsWith('video') ? 'video' : 'image',
       src: image.url,
-      srcSet: makeSrcSetFromStrapiImageData(image),
+      srcSet: image.mime.startsWith('image')
+        ? makeSrcSetFromStrapiImageData(image as StrapiImage)
+        : image.url,
       ...(image.alternativeText && {
         alt: image.alternativeText,
       }),

@@ -24,7 +24,7 @@ import linkIcon from '@react-components/assets/icons/link.svg';
 import Image from 'next/image';
 import CardsItem from '../Cards/CardsItem';
 import { resolveThemeVariant } from '../../theme';
-import { renderVideo } from './PressRelease.helpers';
+import { RenderVideo } from './PressRelease.helpers';
 
 type SlideTransitionProps = ComponentProps<
   NonNullable<SnackbarProps['TransitionComponent']>
@@ -74,7 +74,6 @@ const PressRelease = (props: PressReleaseProps) => {
     { palette, theme },
   );
   const [copyLinkSnackBarOpen, setCopyLinkSnackBarOpen] = useState(false);
-  const [error, setError] = useState(false);
 
   const ShareLink = () => {
     if (navigator.share) {
@@ -284,19 +283,25 @@ const PressRelease = (props: PressReleaseProps) => {
         )}
 
         {image && (
-          <img
-            src={image.src}
-            srcSet={image.srcSet}
-            sizes={image.sizes}
-            alt={image.alt ?? ''}
-            style={{
-              width: '100%',
-              maxHeight: '420px',
-              objectFit: 'cover',
-              borderRadius: '24px',
-              marginTop: '40px',
-            }}
-          />
+          <>
+            {image.type === 'image' ? (
+              <img
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes={image.sizes}
+                alt={image.alt ?? ''}
+                style={{
+                  width: '100%',
+                  maxHeight: '420px',
+                  objectFit: 'cover',
+                  borderRadius: '24px',
+                  marginTop: '40px',
+                }}
+              />
+            ) : (
+              <RenderVideo src={image.src} />
+            )}
+          </>
         )}
 
         {paragraphs &&
@@ -334,12 +339,7 @@ const PressRelease = (props: PressReleaseProps) => {
                   {paragraph.body}
                 </Typography>
               )}
-              {paragraph.videoURL &&
-                renderVideo({
-                  error,
-                  setError,
-                  src: paragraph.videoURL,
-                })}
+              {paragraph.videoURL && <RenderVideo src={paragraph.videoURL} />}
               {paragraph.cards &&
                 paragraph.cards.map((card, i) => (
                   <CardsItem

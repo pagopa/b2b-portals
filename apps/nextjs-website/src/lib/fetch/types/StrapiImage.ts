@@ -42,3 +42,8 @@ export const StrapiImageRequiredArraySchema = t.array(ImageDataCodec);
 export const StrapiGenericMediaRequiredSchema = GenericMediaDataCodec;
 
 export type StrapiImage = t.TypeOf<typeof StrapiImageRequiredSchema>;
+
+export const StrapiGenericMediaSchema = t.union([
+  GenericMediaDataCodec,
+  t.null,
+]);
