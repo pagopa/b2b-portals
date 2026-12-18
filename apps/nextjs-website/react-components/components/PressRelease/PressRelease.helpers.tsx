@@ -8,7 +8,8 @@ export const RenderVideo = ({ src }: { src: string }) => {
     height: '100%',
     objectFit: 'cover',
     objectPosition: 'center',
-    borderRadius: '25px',
+    borderRadius: '24px',
+    marginBlock: '24px',
   };
 
   return error ? null : (

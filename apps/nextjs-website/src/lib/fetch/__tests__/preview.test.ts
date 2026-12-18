@@ -350,6 +350,7 @@ describe('fetchPressReleaseFromID', () => {
 &populate[4]=pressRelease.metadata
 &populate[5]=pressRelease.paragraphs.cards.icon
 &populate[6]=pressRelease.paragraphs.cards.links
+&populate[7]=pressRelease.paragraphs.video
 &sort[0]=pressRelease.date:desc
         `,
       {
