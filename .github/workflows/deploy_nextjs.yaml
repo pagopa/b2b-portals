@@ -98,7 +98,7 @@ jobs:
        
       - name: Update Image in task definition
         id: task-def
-        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        uses: aws-actions/amazon-ecs-render-task-definition@312c0ac6c469114106a46ec75c89d84f232c0ddc # v1
         with:
            task-definition: apps/nextjs-website/task-definition.json
            container-name: nextjs-docker
